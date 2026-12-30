@@ -1,0 +1,42 @@
+
+import numpy as np
+import matplotlib.pyplot as plt
+import tensorflow as tf
+
+# Enter your test image path
+img_path = "test_image.jpg"
+
+# Change these settings according to your model
+img_size = (32, 32)
+color_mode = "rgb"
+
+# Load image
+img = tf.keras.utils.load_img(
+    img_path,
+    target_size=img_size,
+    color_mode=color_mode
+)
+
+# Convert image into array
+img_array = tf.keras.utils.img_to_array(img)
+
+# Normalize image
+img_array = img_array / 255.0
+
+# Add batch dimension
+img_array = np.expand_dims(img_array, axis=0)
+
+# Predict image
+prediction = model.predict(img_array)
+
+# Get predicted class
+predicted_class = np.argmax(prediction[0])
+
+# Show image and prediction
+plt.imshow(img)
+plt.title("Predicted Class: " + str(predicted_class))
+plt.axis("off")
+plt.show()
+
+print("Predicted Class:", predicted_class)
+print("Confidence:", round(np.max(prediction) * 100, 2), "%")
